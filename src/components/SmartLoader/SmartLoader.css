@@ -1,0 +1,18 @@
+/* Smart Loader Styles */
+.smart-loader-wrapper {
+  position: relative;
+  z-index: 10000;
+}
+
+/* Override any conflicting styles */
+.smart-loader-wrapper .loader-overlay,
+.smart-loader-wrapper .progress-loader-overlay,
+.smart-loader-wrapper .status-loader-overlay {
+  z-index: 10000;
+}
+
+/* Ensure proper layering */
+.smart-loader-wrapper * {
+  position: relative;
+  z-index: inherit;
+}

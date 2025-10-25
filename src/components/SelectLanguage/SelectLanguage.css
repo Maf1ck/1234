@@ -1,0 +1,273 @@
+.select-language {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  gap: var(--space-xl);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.select-language::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.select-language > * {
+  position: relative;
+  z-index: 1;
+}
+
+.select-language h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.select-language-option {
+  font-size: 1.125rem;
+  font-weight: 500;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.select-language h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.select-language select {
+  width: 300px;
+  padding: var(--space-md) var(--space-lg);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+}
+
+.select-language select:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.select-language select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.select-language p {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  margin: var(--space-md) 0;
+  text-align: center;
+}
+
+.select-language-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.select-language-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 800px;
+  margin: var(--space-lg) 0;
+}
+
+.select-language-list li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.select-language-button {
+  width: 60px;
+  height: 60px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.select-language-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+  transition: left var(--transition-slow);
+}
+
+.select-language-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #667eea;
+}
+
+.select-language-button:hover::before {
+  left: 100%;
+}
+
+.select-language-button.active {
+  background: var(--primary-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.select-language-button.done {
+  background: var(--success-gradient);
+  color: white;
+  border-color: transparent;
+}
+
+.select-language-button.half-done {
+  background: var(--warning-gradient);
+  color: var(--text-primary);
+  border-color: transparent;
+}
+
+.select-language-button.poor {
+  background: var(--secondary-gradient);
+  color: white;
+  border-color: transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .select-language-list {
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: var(--space-sm);
+  }
+  
+  .select-language-button {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .select-language {
+    padding: var(--space-lg);
+  }
+  
+  .select-language h1 {
+    font-size: 2.5rem;
+  }
+  
+  .select-language h2 {
+    font-size: 1.5rem;
+  }
+  
+  .select-language select {
+    width: 100%;
+    max-width: 280px;
+    font-size: 1rem;
+  }
+  
+  .select-language-container {
+    padding: var(--space-xl);
+  }
+  
+  .select-language-list {
+    grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
+    gap: var(--space-sm);
+  }
+  
+  .select-language-button {
+    width: 45px;
+    height: 45px;
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .select-language {
+    padding: var(--space-md);
+  }
+  
+  .select-language h1 {
+    font-size: 2rem;
+  }
+  
+  .select-language-container {
+    padding: var(--space-lg);
+  }
+  
+  .select-language-list {
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  }
+  
+  .select-language-button {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}

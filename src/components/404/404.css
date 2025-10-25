@@ -1,0 +1,202 @@
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-2xl);
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.not-found-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="floating" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="15" cy="45" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="45" cy="15" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="100" fill="url(%23floating)"/></svg>');
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.not-found-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.not-found-error {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+  font-weight: 500;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.not-found-code {
+  font-size: 12rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+  animation: fadeIn 0.8s ease-out 0.2s both;
+  position: relative;
+}
+
+.not-found-code::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.not-found-title {
+  font-size: 2.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  margin: var(--space-lg) 0;
+  font-weight: 600;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.not-found-description {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 600px;
+  margin: var(--space-lg) 0 var(--space-2xl);
+  line-height: 1.7;
+  animation: fadeIn 0.8s ease-out 0.6s both;
+}
+
+.syledButton {
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: var(--space-md) var(--space-2xl);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out 0.8s both;
+}
+
+.syledButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.syledButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+}
+
+.syledButton:hover::before {
+  left: 100%;
+}
+
+.syledButton:active {
+  transform: translateY(-1px);
+}
+
+/* Floating animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.not-found-container::after {
+  content: '404';
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  font-size: 8rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.05);
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .not-found-code {
+    font-size: 10rem;
+  }
+  
+  .not-found-title {
+    font-size: 2rem;
+  }
+  
+  .not-found-description {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .not-found-container {
+    padding: var(--space-lg);
+  }
+  
+  .not-found-code {
+    font-size: 8rem;
+  }
+
+  .not-found-title {
+    font-size: 1.75rem;
+  }
+
+  .not-found-description {
+    font-size: 1rem;
+    padding: 0 var(--space-md);
+  }
+
+  .syledButton {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .not-found-container {
+    padding: var(--space-md);
+  }
+  
+  .not-found-code {
+    font-size: 6rem;
+  }
+  
+  .not-found-title {
+    font-size: 1.5rem;
+  }
+  
+  .not-found-description {
+    font-size: 0.875rem;
+  }
+  
+  .syledButton {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 0.875rem;
+  }
+}
